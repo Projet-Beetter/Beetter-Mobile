@@ -1,31 +1,62 @@
 # Beetter Mobile
 
-Flutter cross-platform app for Android and iOS.
+Cross-platform mobile application for beehive monitoring, built with Flutter. Available on Android and iOS.
 
-## Setup
+## Features
+
+- Dashboard with real-time sensor readings for all hives
+- Per-hive detail view with historical charts
+- Alert feed with push notifications for threshold breaches
+- Background polling for alerts every 15 minutes (even when the app is closed)
+- JWT authentication with secure local token storage
+- Configurable server URL (connect to your own Beetter-Server instance)
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Flutter 3.19+ · Dart SDK 3.3+ |
+| State management | Riverpod 2 |
+| HTTP | Dio 5 (automatic Bearer token injection) |
+| Charts | fl_chart |
+| Navigation | go_router |
+| Background tasks | workmanager |
+| Notifications | flutter_local_notifications |
+| Secure storage | flutter_secure_storage |
+
+## Getting Started
+
+**Prerequisites:** Flutter SDK ≥ 3.19, Android Studio or Xcode.
 
 ```bash
-# Install Flutter SDK first: https://docs.flutter.dev/get-started/install
+# Install dependencies
 flutter pub get
 
-# Android
-flutter run                          # debug on connected device
-flutter build apk --release          # release APK
+# Run on a connected device or emulator
+flutter run
 
-# iOS (macOS + Xcode required)
+# Build release APK (Android)
+flutter build apk --release
+
+# Build release IPA (iOS — macOS + Xcode required)
 flutter build ios --release
 ```
 
-## Architecture
+On first launch, enter the URL of your Beetter-Server instance and your credentials. The JWT token is stored securely and used automatically for all API calls.
 
-- **State**: Riverpod (`flutter_riverpod`)
-- **Navigation**: go_router
-- **HTTP**: Dio with automatic Bearer token injection
-- **Storage**: flutter_secure_storage (encrypted)
-- **Charts**: fl_chart
-- **Notifications**: workmanager + flutter_local_notifications (15-min background check)
+## Project Structure
 
-## Usage
+```
+lib/
+  main.dart
+  models/         # Beehive, Alert data classes
+  providers/      # Riverpod providers (auth, beehives)
+  screens/        # Dashboard, hive detail, alerts, login, settings
+  services/       # API client, notifications, secure storage
+  theme/          # App-wide theme
+  widgets/        # Reusable components (BeehiveCard, LineChartCard, ...)
+```
 
-On first launch, enter the server URL (e.g. `https://beetter-server.example.com`), your
-username and password. The token is stored securely and used for all API calls.
+## License
+
+[CC BY-NC 4.0](LICENSE) — Projet Beetter, ESIEE Paris
